@@ -1,0 +1,233 @@
+---
+import '../styles/global.css';
+
+const pageTitle = "EOQ, Reorder Point (ROP) & Safety Stock Calculator | SkuMarginHQ";
+const pageDescription = "Calculate Economic Order Quantity (EOQ), optimal reorder point, safety stock buffer, and annual inventory holding vs. ordering costs.";
+const canonicalUrl = "https://skumarginhq.com";
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the Economic Order Quantity (EOQ) formula?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The EOQ formula is √((2 × Annual Demand × Ordering Cost per PO) ÷ Annual Holding Cost per Unit). It finds the ideal order batch size that minimizes total inventory costs."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do you calculate Reorder Point (ROP) with Safety Stock?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Reorder Point = (Average Daily Unit Sales × Supplier Lead Time in Days) + Safety Stock. Place a new supplier purchase order when your available stock hits this level."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much safety stock should an Amazon FBA seller hold?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Most Amazon FBA and e-commerce sellers hold 10 to 21 days of average daily sales as safety stock to protect against supplier delays and warehouse check-in backlogs."
+      }
+    }
+  ]
+};
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{pageTitle}</title>
+  <meta name="description" content={pageDescription} />
+  <link rel="canonical" href={canonicalUrl} />
+  <meta name="robots" content="index, follow" />
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased">
+
+  <header class="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
+      <a href="/" class="flex items-center gap-2 text-lg font-bold tracking-tight text-slate-900">
+        <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-600 text-sm font-extrabold text-white">S</span>
+        <span>SkuMargin<span class="text-emerald-600">HQ</span></span>
+      </a>
+      <nav class="flex flex-wrap items-center gap-2 text-xs font-medium sm:text-sm">
+        <a href="/" class="rounded-lg px-3 py-1.5 text-slate-600 hover:bg-slate-100">FBA Margin Calculator</a>
+        <a href="/margin-markup-breakeven" class="rounded-lg px-3 py-1.5 text-slate-600 hover:bg-slate-100">Margin, Markup &amp; CVP</a>
+        <a href="/landed-cost-calculator" class="rounded-lg px-3 py-1.5 text-slate-600 hover:bg-slate-100">Landed Cost &amp; Duty</a>
+        <a href="/eoq-reorder-point-calculator" class="rounded-lg bg-emerald-50 px-3 py-1.5 font-semibold text-emerald-700">EOQ &amp; Reorder Point</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
+    <div class="mb-8 max-w-3xl">
+      <h1 class="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">EOQ &amp; Reorder Point (ROP) Calculator</h1>
+      <p class="mt-2.5 text-base text-slate-600">Find your optimal purchase order batch size, exact stock reorder trigger, and safety stock buffer to avoid stockouts without tying up excess cash.</p>
+    </div>
+
+    <section class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8">
+      <div class="space-y-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm lg:col-span-7">
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div>
+            <label for="annual-demand" class="block text-sm font-medium text-slate-700">Annual Sales Volume (Units/Yr)</label>
+            <input type="number" id="annual-demand" value="7300" min="1" class="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 font-semibold" />
+            <p class="mt-1 text-xs text-slate-500">Equals <span id="hint-daily-sales" class="font-semibold text-slate-700">20.0</span> units/day</p>
+          </div>
+          <div>
+            <label for="lead-time" class="block text-sm font-medium text-slate-700">Supplier + Transit Lead Time (Days)</label>
+            <input type="number" id="lead-time" value="35" min="1" class="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 font-semibold" />
+            <p class="mt-1 text-xs text-slate-500">Production + freight + check-in</p>
+          </div>
+          <div>
+            <label for="order-cost" class="block text-sm font-medium text-slate-700">Fixed Cost per Purchase Order ($)</label>
+            <input type="number" id="order-cost" value="250" min="0" class="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 font-semibold" />
+          </div>
+          <div>
+            <label for="holding-cost" class="block text-sm font-medium text-slate-700">Annual Holding Cost / Unit ($/Yr)</label>
+            <input type="number" id="holding-cost" value="1.80" min="0.01" step="0.05" class="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 font-semibold" />
+          </div>
+          <div>
+            <label for="safety-days" class="block text-sm font-medium text-slate-700">Safety Stock Buffer (Days)</label>
+            <input type="number" id="safety-days" value="14" min="0" class="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 font-semibold" />
+          </div>
+          <div>
+            <label for="unit-cogs" class="block text-sm font-medium text-slate-700">Unit Landed Cost / COGS ($)</label>
+            <input type="number" id="unit-cogs" value="6.17" min="0" step="0.01" class="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 font-semibold" />
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-col justify-between rounded-2xl bg-slate-900 p-6 text-white shadow-lg lg:col-span-5">
+        <div>
+          <div class="grid grid-cols-2 gap-3">
+            <div class="rounded-xl bg-slate-800/90 p-4">
+              <p class="text-xs text-slate-400">Optimal Order (EOQ)</p>
+              <p id="res-eoq" class="mt-1 text-3xl font-extrabold text-emerald-400">1,424</p>
+              <p class="mt-0.5 text-xs text-slate-400">units per PO</p>
+            </div>
+            <div class="rounded-xl bg-slate-800/90 p-4">
+              <p class="text-xs text-slate-400">Reorder Point (ROP)</p>
+              <p id="res-rop" class="mt-1 text-3xl font-extrabold text-sky-400">980</p>
+              <p class="mt-0.5 text-xs text-slate-400">units remaining</p>
+            </div>
+          </div>
+
+          <div class="mt-4 grid grid-cols-2 gap-3">
+            <div class="rounded-xl bg-slate-800/50 p-3.5">
+              <p class="text-xs text-slate-400">Safety Stock Buffer</p>
+              <p id="res-safety-units" class="mt-1 text-base font-bold">280 units</p>
+            </div>
+            <div class="rounded-xl bg-slate-800/50 p-3.5">
+              <p class="text-xs text-slate-400">PO Cash Outlay (EOQ)</p>
+              <p id="res-po-cash" class="mt-1 text-base font-bold">$8,786.08</p>
+            </div>
+          </div>
+
+          <dl class="mt-5 space-y-2 border-t border-slate-800 pt-4 text-sm">
+            <div class="flex justify-between"><dt class="text-slate-300">Orders per Year</dt><dd id="res-orders-year" class="font-semibold">5.1 orders / yr</dd></div>
+            <div class="flex justify-between"><dt class="text-slate-300">Days Between Orders</dt><dd id="res-cycle-days" class="font-semibold">71 days</dd></div>
+            <div class="flex justify-between"><dt class="text-slate-300">Lead Time Demand</dt><dd id="res-lead-demand" class="font-semibold">700 units</dd></div>
+            <div class="flex justify-between"><dt class="text-slate-300">Annual Ordering Cost</dt><dd id="res-annual-order-cost" class="font-semibold text-emerald-400">$1,281.60</dd></div>
+            <div class="flex justify-between"><dt class="text-slate-300">Annual Holding Cost</dt><dd id="res-annual-hold-cost" class="font-semibold text-emerald-400">$1,281.60</dd></div>
+          </dl>
+        </div>
+
+        <a href="/landed-cost-calculator" class="mt-6 block w-full rounded-xl bg-emerald-500 px-4 py-3 text-center text-sm font-bold text-slate-950 hover:bg-emerald-400">
+          Calculate Unit Landed Cost First &rarr;
+        </a>
+      </div>
+    </section>
+    <article class="mt-14 space-y-8 border-t border-slate-200 pt-10">
+      <div class="max-w-3xl">
+        <h2 class="text-2xl font-bold text-slate-900">How Economic Order Quantity (EOQ) &amp; Reorder Point Work</h2>
+        <p class="mt-3 text-slate-600">
+          <strong>EOQ</strong> balances fixed purchase order costs against annual storage and holding costs to find the batch size with the lowest total inventory cost. Pairing EOQ with a <strong>Reorder Point (ROP)</strong> tells you the exact unit threshold to trigger your next supplier order.
+        </p>
+      </div>
+
+      <section class="space-y-4">
+        <h2 class="text-2xl font-bold text-slate-900">Frequently Asked Questions</h2>
+        <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
+          <div class="rounded-2xl border border-slate-200 bg-white p-5">
+            <h3 class="font-bold text-slate-900">What is the EOQ formula?</h3>
+            <p class="mt-2 text-sm text-slate-600">EOQ = &radic;((2 &times; Annual Demand &times; Cost per Order) &divide; Annual Holding Cost per Unit). At EOQ, annual ordering cost equals annual cycle holding cost.</p>
+          </div>
+          <div class="rounded-2xl border border-slate-200 bg-white p-5">
+            <h3 class="font-bold text-slate-900">How do you calculate Reorder Point?</h3>
+            <p class="mt-2 text-sm text-slate-600">Reorder Point = (Average Daily Sales &times; Lead Time in Days) + Safety Stock. Place a new purchase order when stock hits this number.</p>
+          </div>
+          <div class="rounded-2xl border border-slate-200 bg-white p-5">
+            <h3 class="font-bold text-slate-900">How much safety stock should I hold?</h3>
+            <p class="mt-2 text-sm text-slate-600">Most Amazon FBA and e-commerce sellers hold 10 to 21 days of average daily sales as buffer stock for supplier and transit delays.</p>
+          </div>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="mt-16 border-t border-slate-200 bg-white py-8">
+    <div class="mx-auto flex max-w-6xl flex-wrap justify-between gap-4 px-4 text-xs text-slate-500 sm:px-6">
+      <p>&copy; 2026 SkuMarginHQ.com</p>
+      <div class="flex gap-4">
+        <a href="/">FBA Calculator</a>
+        <a href="/margin-markup-breakeven">Margin &amp; Markup</a>
+        <a href="/landed-cost-calculator">Landed Cost</a>
+        <a href="/eoq-reorder-point-calculator">EOQ &amp; ROP</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const ids = ['annual-demand', 'lead-time', 'order-cost', 'holding-cost', 'safety-days', 'unit-cogs'];
+
+    function fmtInt(v) {
+      return Math.round(v).toLocaleString('en-US');
+    }
+
+    function fmtCurr(v) {
+      return '$' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function calcEOQ() {
+      const D = Math.max(1, parseFloat(document.getElementById('annual-demand').value) || 1);
+      const lead = Math.max(0, parseFloat(document.getElementById('lead-time').value) || 0);
+      const Co = Math.max(0, parseFloat(document.getElementById('order-cost').value) || 0);
+      const Ch = Math.max(0.01, parseFloat(document.getElementById('holding-cost').value) || 0.01);
+      const safetyDays = Math.max(0, parseFloat(document.getElementById('safety-days').value) || 0);
+      const cogs = Math.max(0, parseFloat(document.getElementById('unit-cogs').value) || 0);
+
+      const daily = D / 365;
+      const eoq = Math.max(1, Math.round(Math.sqrt((2 * D * Co) / Ch)));
+      const leadDemand = daily * lead;
+      const safetyUnits = Math.round(daily * safetyDays);
+      const rop = Math.round(leadDemand + safetyUnits);
+
+      const ordersYr = D / eoq;
+      const cycleDays = 365 / ordersYr;
+      const poCash = eoq * cogs;
+      const annOrderCost = (D / eoq) * Co;
+      const annHoldCost = (eoq / 2) * Ch;
+
+      document.getElementById('hint-daily-sales').textContent = daily.toFixed(1);
+      document.getElementById('res-eoq').textContent = fmtInt(eoq);
+      document.getElementById('res-rop').textContent = fmtInt(rop);
+      document.getElementById('res-safety-units').textContent = `${fmtInt(safetyUnits)} units`;
+      document.getElementById('res-po-cash').textContent = fmtCurr(poCash);
+      document.getElementById('res-orders-year').textContent = `${ordersYr.toFixed(1)} orders / yr`;
+      document.getElementById('res-cycle-days').textContent = `${Math.round(cycleDays)} days`;
+      document.getElementById('res-lead-demand').textContent = `${fmtInt(leadDemand)} units`;
+      document.getElementById('res-annual-order-cost').textContent = fmtCurr(annOrderCost);
+      document.getElementById('res-annual-hold-cost').textContent = fmtCurr(annHoldCost);
+    }
+
+    ids.forEach((id) => document.getElementById(id).addEventListener('input', calcEOQ));
+    calcEOQ();
+  </script>
+</body>
+</html>
