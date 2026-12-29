@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import Navbar from '../components/Navbar.astro';
 
 const pageTitle = "EOQ, Reorder Point (ROP) & Safety Stock Calculator | SkuMarginHQ";
 const pageDescription = "Calculate Economic Order Quantity (EOQ), optimal reorder point, safety stock buffer, and annual inventory holding vs. ordering costs.";
@@ -50,20 +51,8 @@ const faqSchema = {
 </head>
 <body class="bg-slate-50 text-slate-900 antialiased">
 
-  <header class="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
-    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
-      <a href="/" class="flex items-center gap-2 text-lg font-bold tracking-tight text-slate-900">
-        <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-600 text-sm font-extrabold text-white">S</span>
-        <span>SkuMargin<span class="text-emerald-600">HQ</span></span>
-      </a>
-      <nav class="flex flex-wrap items-center gap-2 text-xs font-medium sm:text-sm">
-        <a href="/" class="rounded-lg px-3 py-1.5 text-slate-600 hover:bg-slate-100">FBA Margin Calculator</a>
-        <a href="/margin-markup-breakeven" class="rounded-lg px-3 py-1.5 text-slate-600 hover:bg-slate-100">Margin, Markup &amp; CVP</a>
-        <a href="/landed-cost-calculator" class="rounded-lg px-3 py-1.5 text-slate-600 hover:bg-slate-100">Landed Cost &amp; Duty</a>
-        <a href="/eoq-reorder-point-calculator" class="rounded-lg bg-emerald-50 px-3 py-1.5 font-semibold text-emerald-700">EOQ &amp; Reorder Point</a>
-      </nav>
-    </div>
-  </header>
+      <Navbar currentPath="/eoq-reorder-point-calculator" />
+
 
   <main class="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
     <div class="mb-8 max-w-3xl">
