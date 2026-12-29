@@ -1,0 +1,258 @@
+---
+import '../styles/global.css';
+
+const pageTitle = "Landed Cost & Import Duty Calculator (FOB & CIF) | SkuMarginHQ";
+const pageDescription = "Calculate true unit landed cost, customs duties, freight per unit, and import tariffs with FOB or CIF valuation.";
+const canonicalUrl = "https://skumarginhq.com";
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is included in Total Landed Cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Total Landed Cost includes the supplier unit price (EXW or FOB), international ocean or air freight, cargo insurance, customs duties and import tariffs, customs brokerage fees, port charges, and warehouse prep fees."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between FOB and CIF for customs duty?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Under FOB valuation (used by the US), import duties apply strictly to the product value. Under CIF valuation (used by the UK, EU, and most countries), duties apply to product value plus freight and insurance."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do you calculate landed cost per unit?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Add total factory product cost, freight and insurance, customs duties, and port/brokerage/prep fees, then divide by the total number of sellable units."
+      }
+    }
+  ]
+};
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{pageTitle}</title>
+  <meta name="description" content={pageDescription} />
+  <link rel="canonical" href={canonicalUrl} />
+  <meta name="robots" content="index, follow" />
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased">
+
+  <header class="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
+      <a href="/" class="flex items-center gap-2 text-lg font-bold tracking-tight text-slate-900">
+        <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-600 text-sm font-extrabold text-white">S</span>
+        <span>SkuMargin<span class="text-emerald-600">HQ</span></span>
+      </a>
+      <nav class="flex flex-wrap items-center gap-2 text-xs font-medium sm:text-sm">
+        <a href="/" class="rounded-lg px-3 py-1.5 text-slate-600 hover:bg-slate-100">FBA Margin Calculator</a>
+        <a href="/margin-markup-breakeven" class="rounded-lg px-3 py-1.5 text-slate-600 hover:bg-slate-100">Margin, Markup &amp; CVP</a>
+        <a href="/landed-cost-calculator" class="rounded-lg bg-emerald-50 px-3 py-1.5 font-semibold text-emerald-700">Landed Cost &amp; Duty</a>
+        <a href="/eoq-reorder-point-calculator" class="rounded-lg px-3 py-1.5 text-slate-600 hover:bg-slate-100">EOQ &amp; Reorder Point</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
+    <div class="mb-8 max-w-3xl">
+      <h1 class="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">Landed Cost &amp; Import Duty Calculator</h1>
+      <p class="mt-2.5 text-base text-slate-600">Calculate your true all-in unit COGS across factory pricing, freight, customs duties (FOB or CIF), and port/prep fees.</p>
+    </div>
+
+    <section class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8">
+      <div class="space-y-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm lg:col-span-7">
+        <div class="flex flex-col justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4 sm:flex-row sm:items-center">
+          <div>
+            <span class="block text-sm font-semibold text-slate-900">Customs Valuation Basis</span>
+            <span class="text-xs text-slate-500" id="valuation-hint">FOB (US): Duty applies to product value only.</span>
+          </div>
+          <div class="inline-flex rounded-lg bg-slate-200/80 p-1">
+            <button type="button" id="btn-fob" class="rounded-md bg-white px-3.5 py-1.5 text-xs font-bold text-slate-900 shadow-sm">FOB (US)</button>
+            <button type="button" id="btn-cif" class="rounded-md px-3.5 py-1.5 text-xs font-semibold text-slate-600">CIF (UK/EU)</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div>
+            <label for="order-qty" class="block text-sm font-medium text-slate-700">Order Quantity (Units)</label>
+            <input type="number" id="order-qty" value="1000" min="1" class="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 font-semibold" />
+          </div>
+          <div>
+            <label for="unit-exw" class="block text-sm font-medium text-slate-700">Factory Unit Cost ($)</label>
+            <input type="number" id="unit-exw" value="4.20" min="0" step="0.01" class="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 font-semibold" />
+          </div>
+          <div>
+            <label for="freight-total" class="block text-sm font-medium text-slate-700">Total Freight Cost ($)</label>
+            <input type="number" id="freight-total" value="1150" min="0" class="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 font-semibold" />
+          </div>
+          <div>
+            <label for="insurance-total" class="block text-sm font-medium text-slate-700">Cargo Insurance ($)</label>
+            <input type="number" id="insurance-total" value="85" min="0" class="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 font-semibold" />
+          </div>
+          <div>
+            <label for="duty-rate" class="block text-sm font-medium text-slate-700">Import Duty (%)</label>
+            <input type="number" id="duty-rate" value="7.5" min="0" step="0.1" class="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 font-semibold" />
+          </div>
+          <div>
+            <label for="other-fees" class="block text-sm font-medium text-slate-700">Brokerage, Port &amp; Prep ($)</label>
+            <input type="number" id="other-fees" value="420" min="0" class="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 font-semibold" />
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-col justify-between rounded-2xl bg-slate-900 p-6 text-white shadow-lg lg:col-span-5">
+        <div>
+          <div class="rounded-xl bg-slate-800/80 p-5">
+            <p class="text-sm text-slate-300">Total Landed Cost / Unit</p>
+            <p id="res-unit-landed" class="mt-1 text-4xl font-extrabold text-emerald-400">$6.17</p>
+            <p class="mt-1.5 text-xs text-slate-400">+<span id="res-unit-adder">$1.97</span>/unit (+<span id="res-markup-over-exw">46.9%</span>) above factory price</p>
+          </div>
+          <div class="mt-4 grid grid-cols-2 gap-3">
+            <div class="rounded-xl bg-slate-800/50 p-3.5">
+              <p class="text-xs text-slate-400">Total Shipment Cost</p>
+              <p id="res-total-shipment" class="mt-1 text-lg font-bold">$6,170.00</p>
+            </div>
+            <div class="rounded-xl bg-slate-800/50 p-3.5">
+              <p class="text-xs text-slate-400">Total Import Duty</p>
+              <p id="res-total-duty" class="mt-1 text-lg font-bold text-amber-300">$315.00</p>
+            </div>
+          </div>
+          <dl class="mt-5 space-y-2 border-t border-slate-800 pt-4 text-sm">
+            <div class="flex justify-between"><dt class="text-slate-300">Factory Cost / Unit</dt><dd id="row-prod-unit" class="font-semibold">$4.20</dd></div>
+            <div class="flex justify-between"><dt class="text-slate-300">Freight &amp; Ins. / Unit</dt><dd id="row-freight-unit" class="font-semibold">$1.24</dd></div>
+            <div class="flex justify-between"><dt class="text-slate-300">Import Duty / Unit</dt><dd id="row-duty-unit" class="font-semibold">$0.32</dd></div>
+            <div class="flex justify-between"><dt class="text-slate-300">Brokerage &amp; Prep / Unit</dt><dd id="row-fees-unit" class="font-semibold">$0.42</dd></div>
+          </dl>
+        </div>
+        <a id="send-to-fba-btn" href="/?cogs=6.17" class="mt-6 block w-full rounded-xl bg-emerald-500 px-4 py-3 text-center text-sm font-bold text-slate-950 hover:bg-emerald-400">
+          Use $6.17 in Amazon FBA Calculator &rarr;
+        </a>
+      </div>
+    </section>
+    <article class="mt-14 space-y-8 border-t border-slate-200 pt-10">
+      <div class="max-w-3xl">
+        <h2 class="text-2xl font-bold text-slate-900">How to Calculate Landed Cost &amp; Import Duties</h2>
+        <p class="mt-3 text-slate-600">
+          <strong>Total Landed Cost</strong> is the complete cost of getting a product from your factory supplier to your warehouse or Amazon FBA fulfillment center. Dividing the total shipment cost by your unit quantity gives your true unit COGS.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+        <div class="rounded-2xl border border-slate-200 bg-white p-6">
+          <h3 class="text-lg font-bold text-slate-900">FOB Valuation (United States)</h3>
+          <p class="mt-2 text-sm text-slate-600">US Customs assesses import duty strictly on the FOB commercial value of the goods, excluding international freight and insurance.</p>
+        </div>
+        <div class="rounded-2xl border border-slate-200 bg-white p-6">
+          <h3 class="text-lg font-bold text-slate-900">CIF Valuation (UK, EU &amp; International)</h3>
+          <p class="mt-2 text-sm text-slate-600">UK, EU, and most global customs authorities calculate import duty on the combined Cost, Insurance, and Freight (CIF) value.</p>
+        </div>
+      </div>
+
+      <section class="space-y-4">
+        <h2 class="text-2xl font-bold text-slate-900">Frequently Asked Questions</h2>
+        <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
+          <div class="rounded-2xl border border-slate-200 bg-white p-5">
+            <h3 class="font-bold text-slate-900">What is included in Total Landed Cost?</h3>
+            <p class="mt-2 text-sm text-slate-600">Supplier factory price, international freight, cargo insurance, customs duties, brokerage fees, port charges, and warehouse prep.</p>
+          </div>
+          <div class="rounded-2xl border border-slate-200 bg-white p-5">
+            <h3 class="font-bold text-slate-900">FOB vs CIF for customs duty?</h3>
+            <p class="mt-2 text-sm text-slate-600">FOB calculates duty on product value only (US). CIF calculates duty on product + freight + insurance (UK/EU).</p>
+          </div>
+          <div class="rounded-2xl border border-slate-200 bg-white p-5">
+            <h3 class="font-bold text-slate-900">How do you calculate landed cost per unit?</h3>
+            <p class="mt-2 text-sm text-slate-600">Sum your product cost, freight, insurance, duties, and local fees, then divide by total sellable units.</p>
+          </div>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="mt-16 border-t border-slate-200 bg-white py-8">
+    <div class="mx-auto flex max-w-6xl flex-wrap justify-between gap-4 px-4 text-xs text-slate-500 sm:px-6">
+      <p>&copy; 2026 SkuMarginHQ.com</p>
+      <div class="flex gap-4">
+        <a href="/">FBA Calculator</a>
+        <a href="/margin-markup-breakeven">Margin &amp; Markup</a>
+        <a href="/landed-cost-calculator">Landed Cost</a>
+        <a href="/eoq-reorder-point-calculator">EOQ &amp; ROP</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    let valuationBasis = 'FOB';
+    const btnFob = document.getElementById('btn-fob');
+    const btnCif = document.getElementById('btn-cif');
+    const valuationHint = document.getElementById('valuation-hint');
+    const ids = ['order-qty', 'unit-exw', 'freight-total', 'insurance-total', 'duty-rate', 'other-fees'];
+
+    function fmt(v) {
+      return '$' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function calc() {
+      const qty = Math.max(1, parseFloat(document.getElementById('order-qty').value) || 1);
+      const exw = Math.max(0, parseFloat(document.getElementById('unit-exw').value) || 0);
+      const freight = Math.max(0, parseFloat(document.getElementById('freight-total').value) || 0);
+      const ins = Math.max(0, parseFloat(document.getElementById('insurance-total').value) || 0);
+      const dutyPct = Math.max(0, parseFloat(document.getElementById('duty-rate').value) || 0);
+      const fees = Math.max(0, parseFloat(document.getElementById('other-fees').value) || 0);
+
+      const totProd = qty * exw;
+      const totFreight = freight + ins;
+      const base = valuationBasis === 'FOB' ? totProd : totProd + totFreight;
+      const totDuty = base * (dutyPct / 100);
+      const totShip = totProd + totFreight + totDuty + fees;
+      const unitLanded = totShip / qty;
+      const adder = unitLanded - exw;
+      const pct = exw > 0 ? (adder / exw) * 100 : 0;
+
+      document.getElementById('res-unit-landed').textContent = fmt(unitLanded);
+      document.getElementById('res-unit-adder').textContent = fmt(adder);
+      document.getElementById('res-markup-over-exw').textContent = pct.toFixed(1) + '%';
+      document.getElementById('res-total-shipment').textContent = fmt(totShip);
+      document.getElementById('res-total-duty').textContent = fmt(totDuty);
+      document.getElementById('row-prod-unit').textContent = fmt(exw);
+      document.getElementById('row-freight-unit').textContent = fmt(totFreight / qty);
+      document.getElementById('row-duty-unit').textContent = fmt(totDuty / qty);
+      document.getElementById('row-fees-unit').textContent = fmt(fees / qty);
+
+      const btn = document.getElementById('send-to-fba-btn');
+      btn.href = `/?cogs=${unitLanded.toFixed(2)}`;
+      btn.textContent = `Use $${unitLanded.toFixed(2)} in Amazon FBA Calculator →`;
+    }
+
+    btnFob.addEventListener('click', () => {
+      valuationBasis = 'FOB';
+      btnFob.className = 'rounded-md bg-white px-3.5 py-1.5 text-xs font-bold text-slate-900 shadow-sm';
+      btnCif.className = 'rounded-md px-3.5 py-1.5 text-xs font-semibold text-slate-600';
+      valuationHint.textContent = 'FOB (US): Duty applies to product value only.';
+      calc();
+    });
+
+    btnCif.addEventListener('click', () => {
+      valuationBasis = 'CIF';
+      btnCif.className = 'rounded-md bg-white px-3.5 py-1.5 text-xs font-bold text-slate-900 shadow-sm';
+      btnFob.className = 'rounded-md px-3.5 py-1.5 text-xs font-semibold text-slate-600';
+      valuationHint.textContent = 'CIF (UK/EU): Duty applies to Product + Freight + Insurance.';
+      calc();
+    });
+
+    ids.forEach((id) => document.getElementById(id).addEventListener('input', calc));
+    calc();
+  </script>
+</body>
+</html>
