@@ -165,5 +165,115 @@ import '../styles/global.css';
       cvpIds.forEach((id) => cvp[id].addEventListener('input', calcCvp));
       calcCvp();
     </script>
+        <!-- Below-the-Fold SEO Guide & FAQ (Calculator #2) -->
+    <section class="max-w-4xl mx-auto mt-16 pt-12 pb-16 px-4 border-t border-slate-200 text-slate-700 space-y-10">
+      <div class="space-y-4">
+        <h2 class="text-2xl font-bold text-slate-900">Gross Margin vs. Markup & Break-Even (CVP) Explained</h2>
+        <p class="leading-relaxed">
+          Confusing <strong>gross margin</strong> with <strong>markup</strong> is one of the most expensive pricing mistakes in retail and e-commerce. While both measure profitability on a sale, they use different denominators—which can lead to accidental underpricing when discounting or negotiating wholesale tiers.
+        </p>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm text-left border border-slate-200 rounded-lg overflow-hidden">
+          <thead class="bg-slate-100 text-slate-900 font-semibold">
+            <tr>
+              <th class="p-3 border-b border-slate-200">Metric</th>
+              <th class="p-3 border-b border-slate-200">Formula</th>
+              <th class="p-3 border-b border-slate-200">Example ($60 Cost, $100 Price)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 bg-white">
+            <tr>
+              <td class="p-3 font-medium text-slate-900">Gross Margin (%)</td>
+              <td class="p-3 font-mono text-xs">(Price − Cost) ÷ Price × 100</td>
+              <td class="p-3">$40 ÷ $100 = <strong>40.0%</strong></td>
+            </tr>
+            <tr>
+              <td class="p-3 font-medium text-slate-900">Markup (%)</td>
+              <td class="p-3 font-mono text-xs">(Price − Cost) ÷ Cost × 100</td>
+              <td class="p-3">$40 ÷ $60 = <strong>66.7%</strong></td>
+            </tr>
+            <tr>
+              <td class="p-3 font-medium text-slate-900">Contribution Margin</td>
+              <td class="p-3 font-mono text-xs">Selling Price − Total Variable Cost</td>
+              <td class="p-3">Cash left per unit to cover fixed overheads</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-medium text-slate-900">Break-Even Units</td>
+              <td class="p-3 font-mono text-xs">Fixed Costs ÷ Contribution Margin per Unit</td>
+              <td class="p-3">$10,000 Fixed ÷ $40 = <strong>250 Units</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="bg-emerald-50/70 p-6 rounded-xl border border-emerald-100 space-y-2">
+        <h3 class="text-lg font-bold text-slate-900">Why Margin of Safety Matters</h3>
+        <p class="text-sm leading-relaxed">
+          Your <strong>Margin of Safety</strong> shows how much sales can drop before your business hits zero profit. If your break-even point is 250 units per month and you currently sell 400 units, your Margin of Safety is <strong>150 units (or 37.5%)</strong>—meaning revenue can fall by 37.5% before you lose money.
+        </p>
+      </div>
+
+      <div class="space-y-4">
+        <h2 class="text-2xl font-bold text-slate-900">Frequently Asked Questions</h2>
+        <div class="space-y-4">
+          <details class="group bg-white border border-slate-200 rounded-lg p-4">
+            <summary class="font-semibold text-slate-900 cursor-pointer">What is the difference between a 50% markup and a 50% margin?</summary>
+            <p class="mt-2 text-sm leading-relaxed">
+              If an item costs $50, a <strong>50% markup</strong> sets the selling price at $75 ($25 profit ÷ $50 cost), giving you only a 33.3% gross margin. To achieve a true <strong>50% gross margin</strong>, you must price the item at $100 ($50 profit ÷ $100 price)—which equals a 100% markup.
+            </p>
+          </details>
+
+          <details class="group bg-white border border-slate-200 rounded-lg p-4">
+            <summary class="font-semibold text-slate-900 cursor-pointer">How do I convert markup percentage to gross margin?</summary>
+            <p class="mt-2 text-sm leading-relaxed">
+              Divide the markup percentage by (1 + markup percentage). For example, a 60% markup (0.60) converts to 0.60 ÷ 1.60 = <strong>37.5% gross margin</strong>.
+            </p>
+          </details>
+
+          <details class="group bg-white border border-slate-200 rounded-lg p-4">
+            <summary class="font-semibold text-slate-900 cursor-pointer">Which costs belong in Fixed Costs vs. Variable Costs?</summary>
+            <p class="mt-2 text-sm leading-relaxed">
+              <strong>Variable costs</strong> scale directly with every unit sold (manufacturing, packaging, payment processing fees, shipping). <strong>Fixed costs</strong> stay constant regardless of sales volume (warehouse rent, software subscriptions, salaried staff, insurance).
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the difference between a 50% markup and a 50% margin?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "If an item costs $50, a 50% markup sets the selling price at $75, giving a 33.3% gross margin. To achieve a true 50% gross margin, you must price the item at $100, which equals a 100% markup."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I convert markup percentage to gross margin?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Divide the markup percentage by (1 + markup percentage). For example, a 60% markup converts to 0.60 / 1.60 = 37.5% gross margin."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which costs belong in Fixed Costs vs. Variable Costs?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Variable costs scale directly with every unit sold such as manufacturing, packaging, and shipping. Fixed costs stay constant regardless of volume such as rent, software subscriptions, and salaries."
+          }
+        }
+      ]
+    }
+    </script>
+
   </body>
 </html>

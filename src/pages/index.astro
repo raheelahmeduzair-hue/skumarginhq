@@ -153,5 +153,111 @@ import '../styles/global.css';
       ids.forEach((id) => inputs[id].addEventListener('input', calculate));
       calculate();
     </script>
+        <!-- Below-the-Fold SEO Guide & FAQ (Calculator #1) -->
+    <section class="max-w-4xl mx-auto mt-16 pt-12 pb-16 px-4 border-t border-slate-200 text-slate-700 space-y-10">
+      <div class="space-y-4">
+        <h2 class="text-2xl font-bold text-slate-900">How to Calculate Amazon FBA Profit Margin, ROI & Break-Even ACOS</h2>
+        <p class="leading-relaxed">
+          Selling profitably on Amazon requires accounting for every fee layer between your factory gate and the customer's doorstep. Relying on gross revenue or ignoring PPC ad spend quickly erodes unit economics. Use the formulas below to audit any SKU before placing a purchase order.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="bg-white p-6 rounded-xl border border-slate-200 space-y-2">
+          <h3 class="font-semibold text-slate-900">1. Net Profit & Net Margin (%)</h3>
+          <p class="text-sm leading-relaxed">
+            <strong>Net Profit</strong> is what remains after deducting landed product cost, Amazon referral fees (typically 8%–15%), FBA fulfillment fees, monthly storage, and PPC spend from your selling price.
+          </p>
+          <p class="text-xs font-mono bg-slate-50 p-2.5 rounded border border-slate-200 text-slate-800">
+            Net Margin = (Net Profit ÷ Selling Price) × 100
+          </p>
+        </div>
+
+        <div class="bg-white p-6 rounded-xl border border-slate-200 space-y-2">
+          <h3 class="font-semibold text-slate-900">2. Return on Investment (ROI %)</h3>
+          <p class="text-sm leading-relaxed">
+            <strong>ROI</strong> measures capital efficiency—how much profit your invested inventory cash generates per cycle. Aim for <strong>100%+ ROI</strong> on private label SKUs to fund reorders without cash crunches.
+          </p>
+          <p class="text-xs font-mono bg-slate-50 p-2.5 rounded border border-slate-200 text-slate-800">
+            ROI = (Net Profit ÷ Total Landed Cost) × 100
+          </p>
+        </div>
+      </div>
+
+      <div class="bg-blue-50/70 p-6 rounded-xl border border-blue-100 space-y-3">
+        <h3 class="text-lg font-bold text-slate-900">Worked Example: $29.99 Private Label SKU</h3>
+        <ul class="text-sm space-y-1.5 list-disc pl-5">
+          <li><strong>Selling Price:</strong> $29.99</li>
+          <li><strong>Total Landed Cost:</strong> $6.50 (manufacturing + freight + customs duty)</li>
+          <li><strong>Amazon Referral Fee (15%):</strong> $4.50</li>
+          <li><strong>FBA Pick & Pack Fee:</strong> $5.25</li>
+          <li><strong>Pre-Ad Profit:</strong> $29.99 − ($6.50 + $4.50 + $5.25) = <strong>$13.74</strong></li>
+          <li><strong>Break-Even ACOS:</strong> ($13.74 ÷ $29.99) × 100 = <strong>45.82%</strong></li>
+        </ul>
+        <p class="text-sm text-slate-600 pt-1">
+          If your Amazon PPC Advertising Cost of Sales (ACOS) stays below <strong>45.82%</strong>, every ad-driven sale generates positive net profit.
+        </p>
+      </div>
+
+      <div class="space-y-4">
+        <h2 class="text-2xl font-bold text-slate-900">Frequently Asked Questions</h2>
+        <div class="space-y-4">
+          <details class="group bg-white border border-slate-200 rounded-lg p-4">
+            <summary class="font-semibold text-slate-900 cursor-pointer">What is a good profit margin for Amazon FBA?</summary>
+            <p class="mt-2 text-sm leading-relaxed">
+              Most successful Amazon FBA sellers target a <strong>net profit margin of 20% to 30%</strong> after PPC advertising costs. Anything under 15% leaves very little buffer for return rates, storage fee hikes, or aggressive competitor price drops.
+            </p>
+          </details>
+
+          <details class="group bg-white border border-slate-200 rounded-lg p-4">
+            <summary class="font-semibold text-slate-900 cursor-pointer">How do I calculate Break-Even ACOS?</summary>
+            <p class="mt-2 text-sm leading-relaxed">
+              Break-Even ACOS equals your pre-ad profit margin. Divide your profit before ad spend by the product's selling price and multiply by 100. For example, if you make $9.00 profit before ads on a $30.00 item, your Break-Even ACOS is 30%.
+            </p>
+          </details>
+
+          <details class="group bg-white border border-slate-200 rounded-lg p-4">
+            <summary class="font-semibold text-slate-900 cursor-pointer">Should I include shipping and customs duties in my unit cost?</summary>
+            <p class="mt-2 text-sm leading-relaxed">
+              Yes. Always use your <strong>Total Landed Cost</strong>—which includes EXW/FOB supplier cost, international freight, insurance, customs duties, and prep fees—rather than just the factory unit price.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is a good profit margin for Amazon FBA?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Most successful Amazon FBA sellers target a net profit margin of 20% to 30% after PPC advertising costs. Anything under 15% leaves very little buffer for return rates, storage fee hikes, or aggressive competitor price drops."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I calculate Break-Even ACOS?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Break-Even ACOS equals your pre-ad profit margin. Divide your profit before ad spend by the product's selling price and multiply by 100."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I include shipping and customs duties in my unit cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Always use your Total Landed Cost—which includes supplier unit price, international freight, insurance, customs duties, and prep fees—rather than just the factory price."
+          }
+        }
+      ]
+    }
+    </script>
+
   </body>
 </html>
