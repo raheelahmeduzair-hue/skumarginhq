@@ -3,7 +3,7 @@ import '../styles/global.css';
 import Navbar from '../components/Navbar.astro';
 
 const pageTitle = "All E-Commerce, FBA & Inventory Calculators | SkuMarginHQ";
-const pageDescription = "Browse all free SkuMarginHQ unit economics calculators: Amazon FBA Profit Margin, Gross Margin vs. Markup, Break-Even CVP, Landed Cost & Import Duty, and EOQ.";
+const pageDescription = "Browse all free SkuMarginHQ unit economics calculators: Amazon FBA Profit Margin, Gross Margin vs. Markup, Break-Even CVP, Landed Cost, EOQ, Amazon PPC ACOS/TACoS, and Volumetric Weight CBM.";
 const canonicalUrl = "https://skumarginhq.com/calculators";
 
 const calculators = [
@@ -22,9 +22,23 @@ const calculators = [
     badge: "Popular"
   },
   {
+    title: "Amazon PPC ACOS, ROAS & TACoS Calculator",
+    desc: "Audit Sponsored Products efficiency, convert ACOS to ROAS, measure true TACoS impact, and verify break-even ad spend.",
+    href: "/amazon-ppc-acos-roas-tacos-calculator",
+    category: "Advertising & PPC",
+    badge: "New"
+  },
+  {
     title: "Landed Cost & Import Duty Calculator (FOB / CIF)",
     desc: "Calculate true all-in unit COGS across supplier price, freight, cargo insurance, customs duties, and prep fees.",
     href: "/landed-cost-calculator",
+    category: "Sourcing & Freight",
+    badge: "Popular"
+  },
+  {
+    title: "Volumetric Weight & Freight CBM Calculator",
+    desc: "Calculate dimensional weight for DHL, FedEx, UPS, air freight, and ocean LCL CBM to avoid surprise shipping charges.",
+    href: "/volumetric-weight-cbm-calculator",
     category: "Sourcing & Freight",
     badge: "New"
   },
@@ -33,11 +47,10 @@ const calculators = [
     desc: "Optimize purchase order batch size, reorder triggers, and safety stock days to prevent stockouts and free up cash.",
     href: "/eoq-reorder-point-calculator",
     category: "Inventory & Cash Flow",
-    badge: "New"
+    badge: "Popular"
   }
 ];
 ---
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -66,7 +79,7 @@ const calculators = [
         <input
           type="search"
           id="calc-search"
-          placeholder="Search calculators (e.g., FBA, duty, CIF, markup, EOQ, reorder)..."
+          placeholder="Search calculators (e.g., FBA, ACOS, TACoS, CBM, duty, CIF, markup, EOQ)..."
           class="w-full rounded-2xl border border-slate-300 bg-white px-4 py-3 text-sm font-medium text-slate-900 shadow-xs focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 focus:outline-none"
         />
       </div>

@@ -1,0 +1,273 @@
+---
+import '../styles/global.css';
+import Navbar from '../components/Navbar.astro';
+
+const pageTitle = "Volumetric Weight & Freight CBM Calculator (Air, Courier & Ocean) | SkuMarginHQ";
+const pageDescription = "Calculate volumetric (dimensional) weight for DHL, FedEx, UPS, air freight, and ocean LCL CBM. Compare actual vs chargeable weight to avoid surprise shipping charges.";
+const canonicalURL = "https://skumarginhq.com/volumetric-weight-cbm-calculator";
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do you calculate volumetric weight in kg?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Multiply Length × Width × Height in centimeters and divide by the carrier's dimensional divisor: 5000 for express couriers (DHL, FedEx, UPS) and 6000 for standard air freight."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do you calculate CBM (Cubic Meters) for ocean freight?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Multiply Length × Width × Height in centimeters, divide by 1,000,000 to get CBM per carton, and multiply by the total number of cartons."
+      }
+    }
+  ]
+};
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{pageTitle}</title>
+  <meta name="description" content={pageDescription} />
+  <link rel="canonical" href={canonicalURL} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased">
+  <Navbar currentPath="/volumetric-weight-cbm-calculator" />
+
+  <main class="max-w-6xl mx-auto px-4 py-8 sm:px-6 sm:py-12">
+    <div class="mb-8">
+      <span class="inline-block px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold uppercase mb-3">
+        Sourcing & Freight Logistics
+      </span>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900">
+        Volumetric Weight & Freight CBM Calculator
+      </h1>
+      <p class="mt-2 text-base text-slate-600 max-w-3xl">
+        Calculate dimensional weight, total shipment CBM, and chargeable weight across Express Courier (DHL/FedEx/UPS), Air Freight, and Ocean LCL.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+      <div class="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8 space-y-6">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900 border-b border-slate-100 pb-3">1. Shipping Mode & Carton Dimensions (cm)</h2>
+          <div class="mt-4">
+            <label for="shippingMode" class="block text-sm font-semibold text-slate-700 mb-1.5">Freight Mode / Carrier Divisor</label>
+            <select id="shippingMode" class="w-full px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-slate-900 font-semibold focus:bg-white focus:ring-2 focus:ring-emerald-500 outline-none">
+              <option value="5000" selected>Express Courier — DHL / FedEx / UPS (Divisor: 5,000)</option>
+              <option value="6000">Standard Air Freight — IATA (Divisor: 6,000)</option>
+              <option value="1000">Ocean LCL Freight — 1 CBM = 1,000 kg (Divisor: 1,000)</option>
+            </select>
+          </div>
+
+          <div class="grid grid-cols-3 gap-4 mt-5">
+            <div>
+              <label for="lengthCm" class="block text-sm font-semibold text-slate-700 mb-1.5">Length (cm)</label>
+              <input type="number" id="lengthCm" value="50" min="0" step="0.5" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-slate-900 font-semibold focus:bg-white focus:ring-2 focus:ring-emerald-500 outline-none" />
+            </div>
+            <div>
+              <label for="widthCm" class="block text-sm font-semibold text-slate-700 mb-1.5">Width (cm)</label>
+              <input type="number" id="widthCm" value="40" min="0" step="0.5" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-slate-900 font-semibold focus:bg-white focus:ring-2 focus:ring-emerald-500 outline-none" />
+            </div>
+            <div>
+              <label for="heightCm" class="block text-sm font-semibold text-slate-700 mb-1.5">Height (cm)</label>
+              <input type="number" id="heightCm" value="35" min="0" step="0.5" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-slate-900 font-semibold focus:bg-white focus:ring-2 focus:ring-emerald-500 outline-none" />
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h2 class="text-lg font-bold text-slate-900 border-b border-slate-100 pb-3">2. Carton Weight, Quantity & Rate</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-4">
+            <div>
+              <label for="cartonWeight" class="block text-sm font-semibold text-slate-700 mb-1.5">Gross Weight / Carton (kg)</label>
+              <input type="number" id="cartonWeight" value="11.5" min="0" step="0.1" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-slate-900 font-semibold focus:bg-white focus:ring-2 focus:ring-emerald-500 outline-none" />
+            </div>
+            <div>
+              <label for="cartonCount" class="block text-sm font-semibold text-slate-700 mb-1.5">Number of Cartons</label>
+              <input type="number" id="cartonCount" value="20" min="1" step="1" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-slate-900 font-semibold focus:bg-white focus:ring-2 focus:ring-emerald-500 outline-none" />
+            </div>
+            <div>
+              <label for="freightRate" class="block text-sm font-semibold text-slate-700 mb-1.5">Rate ($ / kg or CBM)</label>
+              <input type="number" id="freightRate" value="5.80" min="0" step="0.1" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-slate-900 font-semibold focus:bg-white focus:ring-2 focus:ring-emerald-500 outline-none" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 bg-slate-900 text-white rounded-2xl shadow-lg p-6 sm:p-8">
+        <div class="flex items-center justify-between mb-6">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Chargeable Summary</span>
+          <span id="billingBasisBadge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300">Billed by Volumetric Wt</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4 pb-6 border-b border-slate-800">
+          <div>
+            <p class="text-xs text-slate-400">Chargeable Weight</p>
+            <p id="chargeableWeightOutput" class="text-3xl font-extrabold text-emerald-400 mt-1">280.0 kg</p>
+            <p id="chargeableLbsOutput" class="text-xs text-slate-400 mt-1">617.3 lbs total</p>
+          </div>
+          <div>
+            <p class="text-xs text-slate-400">Total Volume (CBM)</p>
+            <p id="totalCbmOutput" class="text-3xl font-extrabold text-white mt-1">1.400 m³</p>
+            <p id="cbmPerCartonOutput" class="text-xs text-slate-400 mt-1">0.0700 CBM / carton</p>
+          </div>
+        </div>
+
+        <div class="py-5 border-b border-slate-800 flex items-center justify-between">
+          <div>
+            <p class="text-sm font-bold text-white">Estimated Freight Cost</p>
+            <p id="rateBasisDesc" class="text-xs text-slate-400">280.0 kg × $5.80 / kg</p>
+          </div>
+          <p id="estFreightOutput" class="text-2xl font-extrabold text-amber-400">$1,624.00</p>
+        </div>
+
+        <div class="pt-5 space-y-3 text-sm">
+          <div class="flex justify-between"><span class="text-slate-400">Total Actual Gross Weight</span><span id="totalActualOutput" class="font-semibold">230.0 kg</span></div>
+          <div class="flex justify-between"><span class="text-slate-400">Total Volumetric Weight</span><span id="totalVolumetricOutput" class="font-semibold text-amber-300">280.0 kg</span></div>
+          <div class="flex justify-between"><span class="text-slate-400">Volumetric Weight / Carton</span><span id="unitVolumetricOutput" class="font-semibold">14.00 kg</span></div>
+          <div class="flex justify-between"><span class="text-slate-400">20ft Container Fit (~28 CBM)</span><span id="container20Output" class="font-semibold">~400 cartons</span></div>
+          <div class="flex justify-between"><span class="text-slate-400">40ft HQ Fit (~68 CBM)</span><span id="container40Output" class="font-semibold">~971 cartons</span></div>
+        </div>
+
+        <a href="/landed-cost-calculator" class="mt-6 block w-full text-center py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm transition">
+          Plug Freight into Landed Cost Calculator →
+        </a>
+      </div>
+    </div>
+    <section class="mt-16 bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-10 space-y-8">
+      <div>
+        <h2 class="text-2xl font-extrabold text-slate-900">How Volumetric Weight & Freight CBM Work</h2>
+        <p class="mt-3 text-slate-600 leading-relaxed">
+          Carriers charge based on <strong>Chargeable Weight</strong>—whichever is higher between your shipment's actual scale weight and its dimensional (volumetric) weight. Bulky, lightweight cartons take up valuable aircraft or container space and get billed by volume.
+        </p>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="border-b-2 border-slate-200 text-slate-900">
+              <th class="py-3 pr-4 font-bold">Shipping Method</th>
+              <th class="py-3 px-4 font-bold">Metric Formula (cm)</th>
+              <th class="py-3 pl-4 font-bold">Billing Standard</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 text-slate-600">
+            <tr>
+              <td class="py-3.5 pr-4 font-semibold text-slate-900">Express Courier (DHL, FedEx, UPS)</td>
+              <td class="py-3.5 px-4 font-mono text-xs bg-slate-50">(L × W × H) ÷ 5,000</td>
+              <td class="py-3.5 pl-4">Higher of Actual kg vs Volumetric kg</td>
+            </tr>
+            <tr>
+              <td class="py-3.5 pr-4 font-semibold text-slate-900">Standard Air Freight (IATA)</td>
+              <td class="py-3.5 px-4 font-mono text-xs bg-slate-50">(L × W × H) ÷ 6,000</td>
+              <td class="py-3.5 pl-4">Higher of Actual kg vs Volumetric kg</td>
+            </tr>
+            <tr>
+              <td class="py-3.5 pr-4 font-semibold text-slate-900">Ocean LCL Freight</td>
+              <td class="py-3.5 px-4 font-mono text-xs bg-slate-50">(L × W × H) ÷ 1,000,000 = CBM</td>
+              <td class="py-3.5 pl-4">1 CBM = 1,000 kg (1 metric ton)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="pt-4 border-t border-slate-200 space-y-4">
+        <h2 class="text-xl font-extrabold text-slate-900">Frequently Asked Questions</h2>
+        <div class="bg-slate-50 rounded-xl p-5">
+          <h3 class="font-bold text-slate-900">How can I reduce volumetric weight charges from China?</h3>
+          <p class="text-slate-600 text-sm mt-1">Ask your factory to tighten master carton dimensions by 1–2 cm, use vacuum-sealed polybags for soft goods, or nest hollow products so actual weight matches volumetric weight.</p>
+        </div>
+        <div class="bg-slate-50 rounded-xl p-5">
+          <h3 class="font-bold text-slate-900">How many CBM fit in a 20ft vs 40ft HQ container?</h3>
+          <p class="text-slate-600 text-sm mt-1">A standard 20ft container holds ~28 CBM of usable carton volume, a 40ft standard holds ~58 CBM, and a 40ft High Cube (HQ) holds ~68 CBM.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white mt-16 py-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500">
+      <p>© 2026 SkuMarginHQ.com — Free E-Commerce & Unit Economics Calculators.</p>
+      <div class="flex flex-wrap gap-4">
+        <a href="/" class="hover:text-slate-900">FBA Calculator</a>
+        <a href="/landed-cost-calculator" class="hover:text-slate-900">Landed Cost</a>
+        <a href="/eoq-reorder-point-calculator" class="hover:text-slate-900">EOQ & ROP</a>
+        <a href="/amazon-ppc-acos-roas-tacos-calculator" class="hover:text-slate-900">PPC ACOS & TACoS</a>
+        <a href="/calculators" class="hover:text-slate-900 font-medium text-emerald-700">All Calculators</a>
+      </div>
+    </div>
+  </footer>
+
+  <script is:inline>
+    function calculateFreight() {
+      const divisor = parseFloat(document.getElementById('shippingMode').value) || 5000;
+      const L = Math.max(0, parseFloat(document.getElementById('lengthCm').value) || 0);
+      const W = Math.max(0, parseFloat(document.getElementById('widthCm').value) || 0);
+      const H = Math.max(0, parseFloat(document.getElementById('heightCm').value) || 0);
+      const cartonWeight = Math.max(0, parseFloat(document.getElementById('cartonWeight').value) || 0);
+      const cartons = Math.max(0, parseFloat(document.getElementById('cartonCount').value) || 0);
+      const rate = Math.max(0, parseFloat(document.getElementById('freightRate').value) || 0);
+
+      const cbmPerCarton = (L * W * H) / 1000000;
+      const totalCbm = cbmPerCarton * cartons;
+      const unitVolWeight = (L * W * H) / divisor;
+      const totalVolWeight = unitVolWeight * cartons;
+      const totalActualWeight = cartonWeight * cartons;
+      const chargeableWeight = Math.max(totalActualWeight, totalVolWeight);
+
+      const isOcean = divisor === 1000;
+      const chargeableCbm = Math.max(totalCbm, totalActualWeight / 1000);
+      const estCost = isOcean ? chargeableCbm * rate : chargeableWeight * rate;
+
+      document.getElementById('chargeableWeightOutput').textContent = chargeableWeight.toFixed(1) + ' kg';
+      document.getElementById('chargeableLbsOutput').textContent = (chargeableWeight * 2.20462).toFixed(1) + ' lbs total';
+      document.getElementById('totalCbmOutput').textContent = totalCbm.toFixed(3) + ' m³';
+      document.getElementById('cbmPerCartonOutput').textContent = cbmPerCarton.toFixed(4) + ' CBM / carton';
+      document.getElementById('estFreightOutput').textContent = '$' + estCost.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      document.getElementById('totalActualOutput').textContent = totalActualWeight.toFixed(1) + ' kg';
+      document.getElementById('totalVolumetricOutput').textContent = totalVolWeight.toFixed(1) + ' kg';
+      document.getElementById('unitVolumetricOutput').textContent = unitVolWeight.toFixed(2) + ' kg';
+
+      const fit20 = cbmPerCarton > 0 ? Math.floor(28 / cbmPerCarton) : 0;
+      const fit40 = cbmPerCarton > 0 ? Math.floor(68 / cbmPerCarton) : 0;
+      document.getElementById('container20Output').textContent = '~' + fit20.toLocaleString() + ' cartons';
+      document.getElementById('container40Output').textContent = '~' + fit40.toLocaleString() + ' cartons';
+
+      const badge = document.getElementById('billingBasisBadge');
+      const rateDesc = document.getElementById('rateBasisDesc');
+
+      if (isOcean) {
+        rateDesc.textContent = chargeableCbm.toFixed(3) + ' W/M × $' + rate.toFixed(2) + ' / CBM';
+      } else {
+        rateDesc.textContent = chargeableWeight.toFixed(1) + ' kg × $' + rate.toFixed(2) + ' / kg';
+      }
+
+      if (totalVolWeight > totalActualWeight) {
+        badge.textContent = 'Billed by Volumetric Wt';
+        badge.className = 'px-2.5 py-1 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300';
+      } else {
+        badge.textContent = 'Billed by Actual Wt';
+        badge.className = 'px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300';
+      }
+    }
+
+    ['shippingMode', 'lengthCm', 'widthCm', 'heightCm', 'cartonWeight', 'cartonCount', 'freightRate'].forEach(function(id) {
+      document.getElementById(id).addEventListener('input', calculateFreight);
+      document.getElementById(id).addEventListener('change', calculateFreight);
+    });
+
+    calculateFreight();
+  </script>
+</body>
+</html>
