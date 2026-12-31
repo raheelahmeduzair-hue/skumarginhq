@@ -1,0 +1,277 @@
+---
+import '../styles/global.css';
+import Navbar from '../components/Navbar.astro';
+
+const pageTitle = "Amazon PPC ACOS, ROAS & TACoS Calculator | SkuMarginHQ";
+const pageDescription = "Calculate Amazon PPC ACOS, ROAS, TACoS, CPC, conversion rate, and break-even ad spend. Audit campaign profitability and protect your FBA net profit margin.";
+const canonicalURL = "https://skumarginhq.com/amazon-ppc-acos-roas-tacos-calculator";
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the difference between ACOS and TACoS on Amazon?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ACOS divides ad spend by PPC-attributed sales only, measuring direct ad efficiency. TACoS divides ad spend by total revenue (PPC + organic sales), showing how ad spend impacts overall SKU profitability."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do you calculate Break-Even ACOS?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Break-Even ACOS equals your pre-ad profit margin percentage. Subtract landed COGS, Amazon referral fee, and FBA fees from your selling price, then divide by the selling price and multiply by 100."
+      }
+    }
+  ]
+};
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{pageTitle}</title>
+  <meta name="description" content={pageDescription} />
+  <link rel="canonical" href={canonicalURL} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased">
+  <Navbar currentPath="/amazon-ppc-acos-roas-tacos-calculator" />
+
+  <main class="max-w-6xl mx-auto px-4 py-8 sm:px-6 sm:py-12">
+    <div class="mb-8">
+      <span class="inline-block px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold uppercase mb-3">
+        Advertising & Unit Economics
+      </span>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900">
+        Amazon PPC ACOS, ROAS & TACoS Calculator
+      </h1>
+      <p class="mt-2 text-base text-slate-600 max-w-3xl">
+        Audit your Amazon Sponsored Products performance, convert between ACOS and ROAS, measure true TACoS impact, and check your break-even ad threshold.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+      <div class="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8 space-y-6">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900 border-b border-slate-100 pb-3">1. Campaign & Revenue Inputs</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 mt-4">
+            <div>
+              <label for="adSpend" class="block text-sm font-semibold text-slate-700 mb-1.5">Total PPC Ad Spend ($)</label>
+              <input type="number" id="adSpend" value="1200" min="0" step="10" class="w-full px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-slate-900 font-semibold focus:bg-white focus:ring-2 focus:ring-emerald-500 outline-none" />
+            </div>
+            <div>
+              <label for="ppcSales" class="block text-sm font-semibold text-slate-700 mb-1.5">PPC-Attributed Sales ($)</label>
+              <input type="number" id="ppcSales" value="4500" min="0" step="50" class="w-full px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-slate-900 font-semibold focus:bg-white focus:ring-2 focus:ring-emerald-500 outline-none" />
+            </div>
+            <div>
+              <label for="organicSales" class="block text-sm font-semibold text-slate-700 mb-1.5">Organic Sales ($)</label>
+              <input type="number" id="organicSales" value="7500" min="0" step="50" class="w-full px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-slate-900 font-semibold focus:bg-white focus:ring-2 focus:ring-emerald-500 outline-none" />
+            </div>
+            <div>
+              <label for="preAdMargin" class="block text-sm font-semibold text-slate-700 mb-1.5">Pre-Ad Profit Margin (%)</label>
+              <input type="number" id="preAdMargin" value="38.0" min="0" max="100" step="0.5" class="w-full px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-slate-900 font-semibold focus:bg-white focus:ring-2 focus:ring-emerald-500 outline-none" />
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h2 class="text-lg font-bold text-slate-900 border-b border-slate-100 pb-3">2. Traffic Funnel (Optional)</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 mt-4">
+            <div>
+              <label for="ppcClicks" class="block text-sm font-semibold text-slate-700 mb-1.5">Total Ad Clicks</label>
+              <input type="number" id="ppcClicks" value="960" min="0" step="10" class="w-full px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-slate-900 font-semibold focus:bg-white focus:ring-2 focus:ring-emerald-500 outline-none" />
+            </div>
+            <div>
+              <label for="ppcOrders" class="block text-sm font-semibold text-slate-700 mb-1.5">PPC Orders / Units Sold</label>
+              <input type="number" id="ppcOrders" value="150" min="0" step="1" class="w-full px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-slate-900 font-semibold focus:bg-white focus:ring-2 focus:ring-emerald-500 outline-none" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 bg-slate-900 text-white rounded-2xl shadow-lg p-6 sm:p-8">
+        <div class="flex items-center justify-between mb-6">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Campaign Efficiency</span>
+          <span id="statusBadge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300">Profitable PPC</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4 pb-6 border-b border-slate-800">
+          <div>
+            <p class="text-xs text-slate-400">ACOS</p>
+            <p id="acosOutput" class="text-3xl font-extrabold text-emerald-400 mt-1">26.67%</p>
+            <p id="acosBufferOutput" class="text-xs text-emerald-300 mt-1">+11.33% below break-even</p>
+          </div>
+          <div>
+            <p class="text-xs text-slate-400">ROAS</p>
+            <p id="roasOutput" class="text-3xl font-extrabold text-white mt-1">3.75x</p>
+            <p id="roasDescOutput" class="text-xs text-slate-400 mt-1">$3.75 rev per $1 spent</p>
+          </div>
+        </div>
+
+        <div class="py-5 border-b border-slate-800 flex items-center justify-between">
+          <div>
+            <p class="text-sm font-bold text-white">TACoS (Total ACOS)</p>
+            <p class="text-xs text-slate-400">Ad Spend / Total Revenue</p>
+          </div>
+          <p id="tacosOutput" class="text-2xl font-extrabold text-amber-400">10.00%</p>
+        </div>
+
+        <div class="pt-5 space-y-3 text-sm">
+          <div class="flex justify-between"><span class="text-slate-400">Total Revenue</span><span id="totalSalesOutput" class="font-semibold">$12,000.00</span></div>
+          <div class="flex justify-between"><span class="text-slate-400">Organic Share</span><span id="organicShareOutput" class="font-semibold">62.5%</span></div>
+          <div class="flex justify-between"><span class="text-slate-400">Net Profit After PPC</span><span id="netProfitAfterPpcOutput" class="font-semibold text-emerald-400">$3,360.00</span></div>
+          <div class="flex justify-between"><span class="text-slate-400">Net Margin After PPC</span><span id="netMarginAfterPpcOutput" class="font-semibold">28.00%</span></div>
+          <div class="border-t border-slate-800 pt-3 flex justify-between"><span class="text-slate-400">Avg. CPC</span><span id="cpcOutput" class="font-semibold">$1.25</span></div>
+          <div class="flex justify-between"><span class="text-slate-400">PPC Conversion Rate</span><span id="cvrOutput" class="font-semibold">15.63%</span></div>
+          <div class="flex justify-between"><span class="text-slate-400">Cost Per Order (CPA)</span><span id="cpaOutput" class="font-semibold">$8.00</span></div>
+        </div>
+
+        <a href="/" class="mt-6 block w-full text-center py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm transition">
+          Find Pre-Ad Margin in FBA Calculator →
+        </a>
+      </div>
+    </div>
+
+    <section class="mt-16 bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-10 space-y-8">
+      <div>
+        <h2 class="text-2xl font-extrabold text-slate-900">How to Calculate Amazon PPC ACOS, ROAS & TACoS</h2>
+        <p class="mt-3 text-slate-600 leading-relaxed">
+          While <strong>ACOS</strong> and <strong>ROAS</strong> measure direct ad campaign efficiency, <strong>TACoS</strong> reveals whether your ad spend is genuinely scaling total SKU profit or eroding your organic margin.
+        </p>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="border-b-2 border-slate-200 text-slate-900">
+              <th class="py-3 pr-4 font-bold">PPC Metric</th>
+              <th class="py-3 px-4 font-bold">Formula</th>
+              <th class="py-3 pl-4 font-bold">Target Benchmark</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 text-slate-600">
+            <tr>
+              <td class="py-3.5 pr-4 font-semibold text-slate-900">ACOS (%)</td>
+              <td class="py-3.5 px-4 font-mono text-xs bg-slate-50">(Ad Spend / PPC Sales) x 100</td>
+              <td class="py-3.5 pl-4">Below Pre-Ad Profit Margin</td>
+            </tr>
+            <tr>
+              <td class="py-3.5 pr-4 font-semibold text-slate-900">ROAS (x)</td>
+              <td class="py-3.5 px-4 font-mono text-xs bg-slate-50">PPC Sales / Ad Spend</td>
+              <td class="py-3.5 pl-4">3.0x - 5.0x+ for established SKUs</td>
+            </tr>
+            <tr>
+              <td class="py-3.5 pr-4 font-semibold text-slate-900">TACoS (%)</td>
+              <td class="py-3.5 px-4 font-mono text-xs bg-slate-50">(Ad Spend / Total Revenue) x 100</td>
+              <td class="py-3.5 pl-4">6% - 12% mature; 15% - 25% launch</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="pt-4 border-t border-slate-200 space-y-4">
+        <h2 class="text-xl font-extrabold text-slate-900">Frequently Asked Questions</h2>
+        <div class="bg-slate-50 rounded-xl p-5">
+          <h3 class="font-bold text-slate-900">What is the difference between ACOS and TACoS?</h3>
+          <p class="text-slate-600 text-sm mt-1">ACOS divides ad spend by PPC-attributed sales only. TACoS divides ad spend by total revenue (PPC + organic sales) to show true business impact.</p>
+        </div>
+        <div class="bg-slate-50 rounded-xl p-5">
+          <h3 class="font-bold text-slate-900">How do you calculate Break-Even ACOS?</h3>
+          <p class="text-slate-600 text-sm mt-1">Break-Even ACOS equals your pre-ad profit margin percentage before ad spend is deducted.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white mt-16 py-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500">
+      <p>© 2026 SkuMarginHQ.com — Free E-Commerce & Unit Economics Calculators.</p>
+      <div class="flex flex-wrap gap-4">
+        <a href="/" class="hover:text-slate-900">FBA Calculator</a>
+        <a href="/margin-markup-breakeven" class="hover:text-slate-900">Margin & Markup</a>
+        <a href="/landed-cost-calculator" class="hover:text-slate-900">Landed Cost</a>
+        <a href="/eoq-reorder-point-calculator" class="hover:text-slate-900">EOQ & ROP</a>
+        <a href="/calculators" class="hover:text-slate-900 font-medium text-emerald-700">All Calculators</a>
+      </div>
+    </div>
+  </footer>
+
+  <script is:inline>
+    function formatCurrency(val) {
+      return new Intl.NumberFormat('en-US', {
+        style: 'currency',
+        currency: 'USD',
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      }).format(val);
+    }
+
+    function calculatePPC() {
+      const adSpend = Math.max(0, parseFloat(document.getElementById('adSpend').value) || 0);
+      const ppcSales = Math.max(0, parseFloat(document.getElementById('ppcSales').value) || 0);
+      const organicSales = Math.max(0, parseFloat(document.getElementById('organicSales').value) || 0);
+      const preAdMargin = Math.max(0, parseFloat(document.getElementById('preAdMargin').value) || 0);
+      const ppcClicks = Math.max(0, parseFloat(document.getElementById('ppcClicks').value) || 0);
+      const ppcOrders = Math.max(0, parseFloat(document.getElementById('ppcOrders').value) || 0);
+
+      const totalSales = ppcSales + organicSales;
+      const acos = ppcSales > 0 ? (adSpend / ppcSales) * 100 : 0;
+      const roas = adSpend > 0 ? ppcSales / adSpend : 0;
+      const tacos = totalSales > 0 ? (adSpend / totalSales) * 100 : 0;
+      const organicShare = totalSales > 0 ? (organicSales / totalSales) * 100 : 0;
+
+      const preAdProfitDollars = totalSales * (preAdMargin / 100);
+      const netProfitAfterPpc = preAdProfitDollars - adSpend;
+      const netMarginAfterPpc = totalSales > 0 ? (netProfitAfterPpc / totalSales) * 100 : 0;
+
+      const cpc = ppcClicks > 0 ? adSpend / ppcClicks : 0;
+      const cvr = ppcClicks > 0 ? (ppcOrders / ppcClicks) * 100 : 0;
+      const cpa = ppcOrders > 0 ? adSpend / ppcOrders : 0;
+      const acosBuffer = preAdMargin - acos;
+
+      document.getElementById('acosOutput').textContent = acos.toFixed(2) + '%';
+      document.getElementById('roasOutput').textContent = roas.toFixed(2) + 'x';
+      document.getElementById('roasDescOutput').textContent = formatCurrency(roas) + ' rev per $1 spent';
+      document.getElementById('tacosOutput').textContent = tacos.toFixed(2) + '%';
+      document.getElementById('totalSalesOutput').textContent = formatCurrency(totalSales);
+      document.getElementById('organicShareOutput').textContent = organicShare.toFixed(1) + '%';
+      document.getElementById('netProfitAfterPpcOutput').textContent = formatCurrency(netProfitAfterPpc);
+      document.getElementById('netMarginAfterPpcOutput').textContent = netMarginAfterPpc.toFixed(2) + '%';
+      document.getElementById('cpcOutput').textContent = formatCurrency(cpc);
+      document.getElementById('cvrOutput').textContent = cvr.toFixed(2) + '%';
+      document.getElementById('cpaOutput').textContent = formatCurrency(cpa);
+
+      const acosEl = document.getElementById('acosOutput');
+      const bufferEl = document.getElementById('acosBufferOutput');
+      const badgeEl = document.getElementById('statusBadge');
+      const netProfitEl = document.getElementById('netProfitAfterPpcOutput');
+
+      if (acos <= preAdMargin) {
+        acosEl.className = 'text-3xl font-extrabold text-emerald-400 mt-1';
+        bufferEl.textContent = '+' + acosBuffer.toFixed(2) + '% below break-even';
+        badgeEl.textContent = 'Profitable PPC';
+        badgeEl.className = 'px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300';
+      } else {
+        acosEl.className = 'text-3xl font-extrabold text-rose-400 mt-1';
+        bufferEl.textContent = Math.abs(acosBuffer).toFixed(2) + '% above break-even';
+        badgeEl.textContent = 'Above Break-Even ACOS';
+        badgeEl.className = 'px-2.5 py-1 rounded-full text-xs font-bold bg-rose-500/20 text-rose-300';
+      }
+
+      netProfitEl.className = netProfitAfterPpc >= 0 ? 'font-semibold text-emerald-400' : 'font-semibold text-rose-400';
+    }
+
+    ['adSpend', 'ppcSales', 'organicSales', 'preAdMargin', 'ppcClicks', 'ppcOrders'].forEach(function(id) {
+      document.getElementById(id).addEventListener('input', calculatePPC);
+    });
+    calculatePPC();
+  </script>
+</body>
+</html>
